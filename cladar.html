@@ -4374,6 +4374,272 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0) scale(1);
     }
+
+    .desktop-sidebar {
+      display: none;
+    }
+    .desktop-page-heading,
+    .desktop-page-subtitle {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      :root {
+        --row-height: 58px;
+      }
+
+      .desktop-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        width: 252px;
+        padding: 0 14px 14px;
+        background: var(--header-bg);
+        border-right: 1px solid var(--card-border);
+      }
+      .desktop-sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 78px;
+        padding: 0 8px;
+        border-bottom: 1px solid var(--card-border);
+      }
+      .desktop-sidebar-brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        object-fit: cover;
+      }
+      .desktop-sidebar-brand strong {
+        display: block;
+        color: var(--text-color);
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .desktop-sidebar-brand span {
+        display: block;
+        margin-top: 3px;
+        color: var(--text-muted);
+        font-size: 0.7rem;
+        font-weight: 500;
+      }
+      .desktop-sidebar-label {
+        padding: 20px 10px 8px;
+        color: var(--text-muted);
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .desktop-sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .desktop-sidebar .desktop-nav-btn {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 46px;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 0 12px;
+        border-radius: var(--radius-md);
+        color: var(--text-muted);
+        font-size: 0.86rem;
+        font-weight: 650;
+        letter-spacing: 0;
+        transform: none;
+        transition: color 0.18s ease, background 0.18s ease;
+      }
+      .desktop-sidebar .desktop-nav-btn svg {
+        width: 19px;
+        height: 19px;
+        flex: 0 0 19px;
+        transform: none;
+        animation: none;
+      }
+      .desktop-sidebar .desktop-nav-btn:hover {
+        color: var(--text-color);
+        background: var(--input-bg);
+        transform: none;
+      }
+      .desktop-sidebar .desktop-nav-btn.active,
+      .desktop-sidebar .desktop-nav-btn.active:hover {
+        color: var(--accent-blue);
+        background: rgba(126, 34, 206, 0.12);
+      }
+      .desktop-sidebar .desktop-nav-btn:focus-visible,
+      .desktop-backup-button:focus-visible {
+        outline: 2px solid var(--accent-blue);
+        outline-offset: 2px;
+      }
+      .desktop-sidebar-backup {
+        display: grid;
+        gap: 8px;
+        margin-top: auto;
+        padding: 16px 2px 2px;
+        border-top: 1px solid var(--card-border);
+      }
+      .desktop-backup-label {
+        padding: 0 8px 3px;
+        color: var(--text-muted);
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .desktop-backup-button {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 10px;
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-md);
+        background: var(--card-bg);
+        color: var(--text-color);
+        font: inherit;
+        font-size: 0.78rem;
+        font-weight: 650;
+        cursor: pointer;
+        transition: border-color 0.18s ease, background 0.18s ease;
+      }
+      .desktop-backup-button:hover {
+        border-color: var(--accent-blue);
+        background: var(--input-bg);
+      }
+      .desktop-backup-button svg {
+        width: 17px;
+        height: 17px;
+        color: var(--accent-blue);
+        flex: 0 0 17px;
+      }
+
+      body {
+        min-width: 760px;
+      }
+      body > header {
+        min-height: 76px;
+        margin-left: 252px;
+        padding: 10px 30px;
+        border-bottom-color: var(--card-border);
+        box-shadow: 0 2px 12px var(--shadow-color);
+      }
+      .header-titles h1.mobile-brand,
+      .header-titles p.mobile-tagline {
+        display: none;
+      }
+      .header-titles h1.desktop-page-heading {
+        display: block;
+        color: var(--text-color);
+        font-size: 1.18rem;
+        letter-spacing: -0.025em;
+      }
+      .header-titles p.desktop-page-subtitle {
+        display: block;
+        margin-top: 3px;
+        font-size: 0.74rem;
+      }
+      main {
+        width: calc(100% - 252px);
+        min-width: 0;
+        margin-left: 252px;
+      }
+      .tab-content {
+        padding: 20px 28px 28px;
+        overscroll-behavior: contain;
+      }
+      .bottom-nav {
+        display: none;
+      }
+      .daily-header {
+        padding: 10px 4px 14px;
+      }
+      .daily-grid-wrapper {
+        padding-bottom: 20px;
+      }
+      .tasks-main-wrap {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+        gap: 16px;
+        padding: 0 0 28px;
+      }
+      .tasks-main-wrap > .hw-calendar-top,
+      .tasks-main-wrap > .hw-absence-banner,
+      .tasks-main-wrap > .hw-upcoming-banner {
+        grid-column: 1 / -1;
+      }
+      .hw-calendar-top {
+        padding: 12px 0 14px;
+      }
+      .hw-month-bar {
+        padding-right: 4px;
+        padding-left: 4px;
+      }
+      .hw-week-page {
+        padding: 0;
+      }
+      .tasks-main-wrap > .hw-section-block {
+        min-width: 0;
+        padding: 16px;
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-lg);
+        background: var(--card-bg);
+        box-shadow: 0 4px 18px var(--shadow-color);
+      }
+      .tasks-main-wrap > .hw-section-block:last-child {
+        grid-column: 1 / -1;
+      }
+      .tasks-main-wrap .notes-carousel-strip .note-carousel-card {
+        flex-basis: calc(25% - 9px);
+        max-width: none;
+      }
+      .planner-view {
+        padding: 8px 0 20px;
+      }
+      .planner-table-wrap {
+        max-height: calc(100dvh - 230px);
+      }
+      .calendar-split-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+        align-content: start;
+        gap: 22px;
+        min-height: 0;
+      }
+      .cal-top-half {
+        padding: 6px 22px 10px 6px;
+        border-right: 1px solid var(--card-border);
+        border-bottom: 0;
+      }
+      .cal-bottom-half {
+        padding: 6px 4px 24px 0;
+      }
+      .profile-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        max-width: 1400px;
+        padding: 0 0 28px;
+        gap: 18px;
+      }
+      .profile-header-card {
+        grid-column: 1 / -1;
+      }
+      .dashboard-card,
+      .profile-actions-section {
+        min-width: 0;
+      }
+      .fab-container {
+        right: 32px;
+        bottom: 30px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -4384,11 +4650,53 @@
     <span id="cladar-toast-message">Backup saved successfully!</span>
   </div>
 
+  <aside class="desktop-sidebar" aria-label="Main navigation">
+    <div class="desktop-sidebar-brand">
+      <img src="./app/src/main/assets/icons/cladar-192.png" alt="">
+      <div>
+        <strong>Cladar</strong>
+        <span>Academic workspace</span>
+      </div>
+    </div>
+    <div class="desktop-sidebar-label">Workspace</div>
+    <nav class="desktop-sidebar-nav" aria-label="Workspace">
+      <button type="button" class="nav-btn desktop-nav-btn" data-target="tab-daily" aria-controls="tab-daily">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+        <span>Daily</span>
+      </button>
+      <button type="button" class="nav-btn desktop-nav-btn active" data-target="tab-tasks" aria-controls="tab-tasks" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        <span>Homeworks</span>
+      </button>
+      <button type="button" class="nav-btn desktop-nav-btn" data-target="tab-calendar" aria-controls="tab-calendar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+        <span>Calendar</span>
+      </button>
+      <button type="button" class="nav-btn desktop-nav-btn" data-target="tab-profile" aria-controls="tab-profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+    <div class="desktop-sidebar-backup">
+      <div class="desktop-backup-label">Data backup</div>
+      <button type="button" class="desktop-backup-button" id="desktop-import-backup-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+        <span>Import backup</span>
+      </button>
+      <button type="button" class="desktop-backup-button" id="desktop-export-backup-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+        <span>Export backup</span>
+      </button>
+    </div>
+  </aside>
+
   <!-- Header Banner -->
   <header>
     <div class="header-titles">
-      <h1>Cladar</h1>
-      <p>Stay determined.</p>
+      <h1 class="mobile-brand">Cladar</h1>
+      <p class="mobile-tagline">Stay determined.</p>
+      <h1 class="desktop-page-heading" id="desktop-page-heading">Homeworks</h1>
+      <p class="desktop-page-subtitle" id="desktop-page-subtitle">Plan tasks and keep track of your assignments.</p>
     </div>
     <div class="header-actions">
       <div id="clock-display">00:00:00</div>
@@ -6994,11 +7302,31 @@
 
     function switchTab(targetId) {
       document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.target === targetId);
+        const isActive = b.dataset.target === targetId;
+        b.classList.toggle('active', isActive);
+        if (isActive) {
+          b.setAttribute('aria-current', 'page');
+        } else {
+          b.removeAttribute('aria-current');
+        }
       });
       document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
       const targetSec = document.getElementById(targetId);
       if (targetSec) targetSec.classList.add('active');
+
+      let pageDetails = {
+        'tab-daily': ['Daily', 'Your weekly routine and schedule.'],
+        'tab-tasks': ['Homeworks', 'Plan tasks and keep track of your assignments.'],
+        'tab-calendar': ['Calendar', 'See upcoming events and countdowns.'],
+        'tab-profile': ['Profile', 'Your academic overview and settings.']
+      }[targetId];
+      if (targetId === 'tab-tasks' && document.getElementById('tab-tasks').classList.contains('planner-active')) {
+        pageDetails = ['Planner', 'Organize dated tasks by subject.'];
+      }
+      if (pageDetails) {
+        document.getElementById('desktop-page-heading').textContent = pageDetails[0];
+        document.getElementById('desktop-page-subtitle').textContent = pageDetails[1];
+      }
       syncLiquidDockPill(false);
 
       if (targetId === 'tab-daily') {
@@ -7024,6 +7352,11 @@
         renderAttendanceDashboard();
       }
     }
+
+    document.querySelector('.desktop-sidebar-nav').addEventListener('click', event => {
+      const button = event.target.closest('.desktop-nav-btn');
+      if (button) switchTab(button.dataset.target);
+    });
 
     /* Apple iOS Liquid Glass Floating Tab Bar Physics & Gesture Controller */
     const bottomNavEl = document.getElementById('bottom-nav');
@@ -8394,6 +8727,8 @@
       document.getElementById('tab-tasks').classList.add('planner-active');
       document.getElementById('planner-view').classList.add('active');
       document.getElementById('open-planner-btn').setAttribute('aria-expanded', 'true');
+      document.getElementById('desktop-page-heading').textContent = 'Planner';
+      document.getElementById('desktop-page-subtitle').textContent = 'Organize dated tasks by subject.';
       renderPlanner();
       document.getElementById('tab-tasks').scrollTop = 0;
     }
@@ -8402,6 +8737,8 @@
       document.getElementById('tab-tasks').classList.remove('planner-active');
       document.getElementById('planner-view').classList.remove('active');
       document.getElementById('open-planner-btn').setAttribute('aria-expanded', 'false');
+      document.getElementById('desktop-page-heading').textContent = 'Homeworks';
+      document.getElementById('desktop-page-subtitle').textContent = 'Plan tasks and keep track of your assignments.';
     }
 
     function savePlannerChanges() {
@@ -12702,6 +13039,12 @@
     document.getElementById('open-settings-btn').addEventListener('click', () => {
       applyTheme();
       openModal('modal-settings');
+    });
+    document.getElementById('desktop-import-backup-btn').addEventListener('click', () => {
+      document.getElementById('btn-import-json').click();
+    });
+    document.getElementById('desktop-export-backup-btn').addEventListener('click', () => {
+      document.getElementById('btn-export-json').click();
     });
 
     document.getElementById('btn-export-json').addEventListener('click', async () => {
